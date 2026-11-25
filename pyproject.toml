@@ -72,21 +72,3 @@ build-backend = "poetry.core.masonry.api"
 #     ["./src/polytrend.py", "src"],
 #     ["./gui/gui.py", "gui"]
 # ]
-
-[tool.ruff]
-extend = "~/.config/ruff/ruff.toml"
-
-# Uncomment to apply a balanced, non-intrusive rule set:
-# [tool.ruff.lint]
-# select = [
-#   "E",    # Pycodestyle errors
-#   "W",    # Pycodestyle warnings
-#   "F",    # Pyflakes: unused vars, imports, etc.
-#   "I",    # Import sorting
-#   "B",    # Bugbear: common correctness issues
-#   "UP",   # pyupgrade: modern Python idioms
-#   "SIM",  # Simplification rules
-#   "C4",   # Comprehension improvements
-#   "TID",  # Tidy imports
-#   "RUF"   # Ruff-specific enhancements
-# ]
