@@ -1,6 +1,6 @@
-from setuptools import setup, find_packages, Extension
 from Cython.Build import cythonize
 from Cython.Distutils.build_ext import build_ext
+from setuptools import Extension, find_packages, setup
 
 # Project Metadata
 setup(
