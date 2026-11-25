@@ -21,7 +21,9 @@
 
 ## Introduction
 
-PolyTrend is a Python application for polynomial trend fitting, visualization, and extrapolation. It fits a polynomial to a set of data points using regression, selects the best-fit degree via the Bayesian Information Criterion (BIC), and plots the result alongside any requested extrapolations.
+PolyTrend is a Python application for polynomial trend fitting, visualization, and extrapolation. It
+fits a polynomial to a set of data points using regression, selects the best-fit degree via the
+Bayesian Information Criterion (BIC), and plots the result alongside any requested extrapolations.
 
 <table>
   <tr>
@@ -39,7 +41,8 @@ PolyTrend is a Python application for polynomial trend fitting, visualization, a
 ## Key Functionalities
 
 - **polyplot()**: Entry point. Runs `polyfind()` then `polygraph()` on the data.
-- **polyfind()**: Fits each candidate degree, selects the best by BIC, and prints a statistical report (R², adjusted R², AIC, BIC, MSE, RMSE, MAE, residual stats).
+- **polyfind()**: Fits each candidate degree, selects the best by BIC, and prints a statistical
+  report (R², adjusted R², AIC, BIC, MSE, RMSE, MAE, residual stats).
 - **polygraph()**: Plots the known data, fitted curve, and extrapolated points if provided.
 
 ## Use Cases
@@ -50,14 +53,16 @@ PolyTrend is a Python application for polynomial trend fitting, visualization, a
 
 ## License
 
-This project is governed by the **GNU General Public License version 3 (GNU GPL v3)**.
-See the [COPYING](./COPYING) file for full terms.
+This project is governed by the **GNU General Public License version 3 (GNU GPL v3)**. See the
+[COPYING](./COPYING) file for full terms.
 
 ## Installation
 
 ### From release page
 
-Visit the [PolyTrend release page](https://github.com/asiimwemmanuel/polytrend/releases) and download the appropriate package for your platform (ZIP for Windows, DMG for macOS, GZ for Linux). Extract it and follow the included instructions.
+Visit the [PolyTrend release page](release-page) and download the appropriate package for your
+platform (ZIP for Windows, DMG for macOS, GZ for Linux). Extract it and follow the included
+instructions.
 
 ### From pip (CLI version)
 
@@ -86,15 +91,15 @@ pt.polyplot(degrees, data, extrapolate_data=[112, 140])
 
 #### 2. Install `freeglut3-dev`
 
-| Platform        | Command                              |
-| --------------- | ------------------------------------ |
-| macOS (brew)    | `brew install freeglut`              |
-| Windows (choco) | `choco install freeglut`             |
-| Debian/Ubuntu   | `sudo apt-get install freeglut3-dev` |
-| Fedora          | `sudo dnf install freeglut-devel`    |
-| Red Hat/CentOS  | `sudo yum install freeglut-devel`    |
-| Arch Linux      | `sudo pacman -S freeglut`            |
-| openSUSE        | `sudo zypper install freeglut-devel` |
+  | Platform        | Command                              |
+  | --------------- | ------------------------------------ |
+  | macOS (brew)    | `brew install freeglut`              |
+  | Windows (choco) | `choco install freeglut`             |
+  | Debian/Ubuntu   | `sudo apt-get install freeglut3-dev` |
+  | Fedora          | `sudo dnf install freeglut-devel`    |
+  | Red Hat/CentOS  | `sudo yum install freeglut-devel`    |
+  | Arch Linux      | `sudo pacman -S freeglut`            |
+  | openSUSE        | `sudo zypper install freeglut-devel` |
 
 #### 3. Clone and set up the project
 
@@ -110,11 +115,13 @@ uv sync
 uv run src/main.py
 ```
 
-> **Linux note**: If GUI issues persist, see [Qt setup for Linux](https://web.stanford.edu/dept/cs_edu/resources/qt/install-linux).
+> **Linux note**: If GUI issues persist, see [Qt setup for
+> Linux](https://web.stanford.edu/dept/cs_edu/resources/qt/install-linux).
 
 ## Testing
 
-The test suite lives in `tests/` and requires only `pytest`. No GUI or display is needed and matplotlib calls are mocked throughout.
+The test suite lives in `tests/` and requires only `pytest`. No GUI or display is needed and
+matplotlib calls are mocked throughout.
 
 ```shell
 # generate fixture CSVs (only needed once, or after changing fixture parameters)
@@ -124,7 +131,8 @@ uv run tests/generate_fixtures.py
 uv run pytest tests/ -v
 ```
 
-The fixtures are deterministic (fixed random seed) and checked into the repo. If you change `generate_fixtures.py`, re-run it and commit the updated CSVs alongside.
+The fixtures are deterministic (fixed random seed) and checked into the repo. If you change
+`generate_fixtures.py`, re-run it and commit the updated CSVs alongside.
 
 For the methodology behind what is tested and why, see [docs/testing.md](./docs/testing.md).
 
@@ -134,31 +142,37 @@ For the methodology behind what is tested and why, see [docs/testing.md](./docs/
 
 ### Polynomial Regression
 
-Given _n_ data points _(x, f(x))_, polynomial regression approximates the relationship as:
+Given *n* data points *(x, f(x))*, polynomial regression approximates the relationship as:
 
 ```math
 f(x_i) = \beta_0 + \beta_1 x_i + \beta_2 x_i^2 + \cdots + \beta_m x_i^m + \varepsilon_i
 ```
 
-where _m_ is the polynomial degree, each β is a coefficient, and ε is random error. The coefficients are estimated by solving the normal equation:
+where *m* is the polynomial degree, each β is a coefficient, and ε is random error. The coefficients
+are estimated by solving the normal equation:
 
 ```math
 \widehat{\vec{\beta}} = (\mathbf{X}^\mathsf{T} \mathbf{X})^{-1} \mathbf{X}^\mathsf{T} \vec{y}
 ```
 
-When error values are provided, PolyTrend switches to Ridge regression with inverse-error sample weights, trading the exact normal equation solution for regularized stability.
+When error values are provided, PolyTrend switches to Ridge regression with inverse-error sample
+weights, trading the exact normal equation solution for regularized stability.
 
 ### Model Selection
 
-Evaluating multiple polynomial degrees with MSE alone consistently favours the highest degree, which a consequence of overfitting. PolyTrend uses the Bayesian Information Criterion (BIC) instead:
+Evaluating multiple polynomial degrees with MSE alone consistently favours the highest degree, which
+a consequence of overfitting. PolyTrend uses the Bayesian Information Criterion (BIC) instead:
 
 ```math
 \text{BIC} = n \cdot \ln(\text{MSE}) + k \cdot \ln(n)
 ```
 
-where _n_ is the number of data points and _k_ is the number of model parameters. The first term rewards accuracy; the second penalizes complexity. The degree with the lowest BIC is selected. A perfect fit (MSE = 0) is treated as the global minimum.
+where *n* is the number of data points and *k* is the number of model parameters. The first term
+rewards accuracy; the second penalizes complexity. The degree with the lowest BIC is selected. A
+perfect fit (MSE = 0) is treated as the global minimum.
 
-> See also: [BIC [Wikipedia]](https://en.wikipedia.org/wiki/Bayesian_information_criterion), [Polynomial Regression [Wikipedia]](https://en.wikipedia.org/wiki/Polynomial_regression)
+> See also: [BIC [Wikipedia]](https://en.wikipedia.org/wiki/Bayesian_information_criterion),
+> [Polynomial Regression [Wikipedia]](https://en.wikipedia.org/wiki/Polynomial_regression)
 
 ## Additional Resources
 
@@ -176,7 +190,12 @@ where _n_ is the number of data points and _k_ is the number of model parameters
 ## Possible Improvements
 
 - **Batch plotting**: Fit and plot multiple datasets in a single run.
-- **Data normalization**: Normalize inputs before fitting to improve numerical stability at high degrees.
+- **Data normalization**: Normalize inputs before fitting to improve numerical stability at high
+  degrees.
 - **Parallelization**: Evaluate candidate degrees concurrently.
-- **Cross-validation**: Use k-fold CV as a secondary selection criterion to guard against overfitting on small datasets.
-- **Caching**: Skip redundant `_read_main_data` calls when the same dataset is passed across `polyfind` and `polygraph`.
+- **Cross-validation**: Use k-fold CV as a secondary selection criterion to guard against
+  overfitting on small datasets.
+- **Caching**: Skip redundant `_read_main_data` calls when the same dataset is passed across
+  `polyfind` and `polygraph`.
+
+[release-page]: https://github.com/asiimwemmanuel/polytrend/releases
