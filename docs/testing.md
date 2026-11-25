@@ -33,7 +33,7 @@ Tier 1 tests are cheap to write and catch most regressions introduced by refacto
 The "oracle problem" — not knowing the expected output without reimplementing the software — is sidestepped by generating test data from a _known_ ground-truth polynomial. When you write:
 
 ```python
-data = [(float(x), float(x**2 - 3*x + 2), 0.0) for x in range(1, 21)]
+data = [(float(x), float(x**2 - 3 * x + 2), 0.0) for x in range(1, 21)]
 fn, _ = pt.polyfind([1, 2, 3], data)
 ```
 
